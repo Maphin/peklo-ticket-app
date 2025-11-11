@@ -1,0 +1,200 @@
+.shop-container{
+  position: relative;
+  width: 100%;
+  max-width: min(860px, 78vw);
+  pointer-events: auto;
+}
+
+.slots-background{
+  display: block;
+  width: 80%;
+  max-height: 90vh;
+  margin: 0 auto;
+  height: auto;
+  border-radius: 18px;
+}
+
+.slots-grid{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slot-card{
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 20px);
+  width: clamp(120px, 20vw, 210px);
+  pointer-events: auto;
+}
+
+.slot-plus{
+  width: clamp(36px, 4vw, 54px);
+  height: clamp(36px, 4vw, 54px);
+  display: grid;
+  place-items: center;
+  color: #37ff3c;
+  text-shadow: 0 0 8px rgba(55, 255, 60, 0.65);
+  font-weight: 800;
+  font-size: clamp(24px, 3.4vw, 34px);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, text-shadow 0.2s ease;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  padding-bottom: 2px;
+}
+
+.slot-plus:hover{
+  transform: scale(1.1);
+  text-shadow: 0 0 12px rgba(55, 255, 60, 0.9);
+}
+
+.slot-plus:active{
+  transform: scale(0.94);
+}
+
+.slot-frame{
+  width: 50%;
+  min-height: clamp(200px, 28vh, 320px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(12px, 1.6vw, 18px);
+  padding: clamp(18px, 2vw, 24px) clamp(12px, 1.6vw, 18px);
+  border-radius: clamp(18px, 2.4vw, 28px);
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow:
+    0 0 0 3px rgba(255, 229, 112, 0.8),
+    0 12px 24px rgba(0, 0, 0, 0.45),
+    inset 0 24px 42px rgba(0, 0, 0, 0.68);
+  text-align: center;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot-frame:hover{
+  transform: translateY(-6px);
+  box-shadow:
+    0 0 0 3px rgba(255, 229, 112, 0.95),
+    0 16px 32px rgba(0, 0, 0, 0.55),
+    inset 0 28px 46px rgba(0, 0, 0, 0.6);
+}
+
+.slot-outline{
+  position: absolute;
+  inset: clamp(-6px, -0.8vw, -10px);
+  border-radius: clamp(20px, 2.8vw, 32px);
+  border: 2px dashed rgba(255, 229, 112, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.slot-card:hover .slot-outline{
+  opacity: 1;
+}
+
+.slot-card.selected .slot-frame{
+  transform: translateY(-8px);
+  box-shadow:
+    0 0 0 3px rgba(255, 229, 112, 1),
+    0 0 18px rgba(255, 217, 102, 0.65),
+    inset 0 28px 42px rgba(0, 0, 0, 0.58);
+}
+
+.slot-card.selected .slot-plus{
+  color: #ffe56f;
+  text-shadow: 0 0 12px rgba(255, 229, 112, 0.95);
+}
+
+.slot-card.selected .slot-outline{
+  opacity: 1;
+}
+
+.slot-avatar{
+  width: clamp(60px, 8vw, 96px);
+  height: clamp(60px, 8vw, 96px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 229, 112, 0.7);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.45);
+}
+
+.slot-avatar--placeholder{
+  display: grid;
+  place-items: center;
+  font-size: clamp(18px, 2.4vw, 26px);
+  color: rgba(255, 229, 112, 0.7);
+  background: rgba(32, 24, 18, 0.8);
+}
+
+.slot-title{
+  font-size: clamp(12px, 1.6vw, 18px);
+  font-weight: 700;
+  white-space: pre-line;
+}
+
+.slot-subtitle{
+  font-size: clamp(11px, 1.3vw, 15px);
+  font-weight: 500;
+  opacity: 0.75;
+  text-transform: none;
+}
+
+.slots-grid::before{
+  content: '';
+  position: absolute;
+  inset: clamp(-24px, -3vw, -32px);
+  border-radius: 36px;
+  /* background: linear-gradient(145deg, rgba(255, 166, 77, 0.22), rgba(255, 37, 37, 0.08)); */
+  filter: blur(26px);
+  z-index: -1;
+  opacity: 0.65;
+}
+
+.slots-counter{
+  position: absolute;
+  top: clamp(12px, 5vh, 48px);
+  right: clamp(12px, 5vw, 48px);
+  padding: clamp(10px, 1.4vw, 16px) clamp(16px, 2.4vw, 22px);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 229, 112, 0.5);
+  color: #fff5cf;
+  text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(11px, 1.3vw, 14px);
+  letter-spacing: 0.12em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(2px, 0.4vw, 4px);
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.slots-counter strong{
+  font-size: clamp(18px, 2.6vw, 28px);
+  letter-spacing: 0.08em;
+  color: #ffe56f;
+}
+
+@media (max-width: 768px){
+  .shop-container{
+    max-width: 92vw;
+  }
+  .slot-card{
+    width: clamp(120px, 38vw, 200px);
+  }
+}
